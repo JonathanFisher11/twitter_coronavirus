@@ -42,7 +42,6 @@ y_label = '% of tweets' if args.percent else '# of tweets'
 
 ax.set_xlabel(x_label)
 ax.set_ylabel(y_label)
-ax.set_title(f'Top 10 {x_label} for {args.key}')
 ax.tick_params(axis='x',rotation=45)
 
 plt.tight_layout()
