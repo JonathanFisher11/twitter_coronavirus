@@ -3,6 +3,7 @@ import argparse, os, re, json, datetime
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 
 parser = argparse.ArgumentParser()
 parser.add_argument('--hashtags', nargs='+', required=True)
@@ -18,7 +19,7 @@ for name in os.listdir(args.input_folder):
     if not m:
         continue
     yy, mm, dd = map(int, m.groups())
-    day = datetime.date(2000 + yy, mm, dd).timetuple().tm_yday
+    day = datetime.date(2000 + yy, mm, dd)
     with open(os.path.join(args.input_folder, name)) as f:
         counts = json.load(f)
     for tag in args.hashtags:
@@ -29,7 +30,10 @@ for tag in args.hashtags:
     days = sorted(series[tag])
     plt.plot(days, [series[tag][d] for d in days], label=tag)
 
-plt.xlabel('Day of year (2020)')
+plt.xlabel('Month (2020)')
+ax = plt.gca()
+ax.xaxis.set_major_locator(mdates.MonthLocator())
+ax.xaxis.set_major_formatter(mdates.DateFormatter('%b'))
 plt.ylabel('# of tweets')
 plt.title('Daily hashtag usage (2020)')
 plt.legend()
